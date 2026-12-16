@@ -78,6 +78,16 @@ nav{left:12px;right:12px;top:54px}.pill{width:100%;justify-content:space-between
 .hn{width:44px;height:44px}.hn:first-child{margin-right:14px}.hn:last-child{margin-left:14px}
 .btn.p{padding:13px 26px}.mc span{font-size:13px;padding:6px 10px}
 }
+
+/* ===== Watch page: title on top, player centered, server icon below ===== */
+.wm{max-width:1100px;margin:auto}.wb{display:inline-block;color:#fffb;font-size:15px;margin:0 0 14px}.wb:hover{color:#fff}
+.wt{font:700 34px/1.15 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;margin:0 0 18px}
+.sv{position:relative;margin:16px 0 0;display:flex;justify-content:center;align-items:flex-start}
+.svb{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:46px;padding:0 20px;border-radius:999px;border:1px solid #fff3;background:#0007;color:#fff;font:600 16px/1 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;letter-spacing:.3px;cursor:pointer;transition:.2s}.svb:hover,.svb[aria-expanded=true]{background:#fff;color:#111}
+.svb .cv{transition:transform .2s}.svb[aria-expanded=true] .cv{transform:rotate(180deg)}
+.svl{position:absolute;top:54px;left:50%;transform:translateX(-50%);z-index:5;min-width:200px;background:#16100cf5;border:1px solid #fff2;border-radius:12px;padding:6px;display:flex;flex-direction:column;gap:4px;backdrop-filter:blur(8px)}.svl[hidden]{display:none}
+.svl button{background:transparent;border:0;color:#fff;text-align:center;padding:11px 14px;border-radius:8px;font-size:15px;cursor:pointer}.svl button:hover{background:#ffffff1c}.svl button.on{background:#e50914;font-weight:600}
+@media(max-width:700px){.wt{font-size:26px;margin-bottom:14px}.wm .pl{border-radius:6px}body.w nav{display:none}body.w main.wm{padding-top:68px}}
 </style></head><body>
 <a class="logo lg" href="#/"><b>CINO</b>TV</a>
 <nav><button class="ib" id="menu">☰</button><div class="pill"><div class="links"><a href="#/" data-n="/">Home</a><a href="#/movies" data-n="/movies">Movies</a><a href="#/tv" data-n="/tv">TV</a><a href="#/anime" data-n="/anime">Anime</a><a href="#/watchlist" data-n="/watchlist">My List</a></div>
@@ -200,18 +210,17 @@ async function watch(k,id,s,e){
   A.innerHTML='<main><div class="pl sk"></div></main>';let d;try{d=await api(`/${k=='movie'?'movie':'tv'}/${id}`,{append_to_response:'videos,watch/providers'})}catch(x){return err(x)}
   const it=item(d,k),t=CFG.EMBED[k],pr=d['watch/providers']?.results,reg=pr?.PK||pr?.US,fl=reg?.flatrate||[];
   let src='';
-  if(k==='anime'){
-    const aid=await resolveAniListId(id,d);
-    if(aid)src=t?t.replace('{id}',id).replace('{anilist_id}',aid).replace('{season}',s).replace('{episode}',e):'';
-  }else if(t)src=t.replace('{id}',id).replace('{season}',s).replace('{episode}',e);
+  const aid=k==='anime'?await resolveAniListId(id,d):null;
+  const srcs=[].concat(t||[]).filter(Boolean).map(tp=>k==='anime'?(aid?tp.replace('{id}',id).replace('{anilist_id}',aid).replace('{season}',s).replace('{episode}',e):''):tp.replace('{id}',id).replace('{season}',s).replace('{episode}',e));
+  let cur=+ls.get('cino:srv',0);if(!(cur>=0&&cur<srcs.length))cur=0;src=srcs[cur]||'';
   const pg=ls.get('cino:prog',[]).filter(x=>x.key!=k+id);pg.unshift({key:k+id,u:location.hash,t:it.t,p:it.p,l:k=='movie'?'Movie':`S${s} · E${e}`});ls.set('cino:prog',pg.slice(0,20));
   const noPlayer=k==='anime'?'AniList par is anime ka matching ID nahi mila. Title ka English/Japanese naam verify karein.':'Is title ke liye player source load nahi ho saka.';
-  A.innerHTML=`<main style="max-width:1100px;margin:auto"><div class="pl">${src?`<iframe src="${esc(src)}" allowfullscreen referrerpolicy="origin" title="Player"></iframe>`:'<div style="padding:24px"><h3>Player unavailable</h3><p style="color:#fff9;max-width:420px;margin-top:6px">${esc(noPlayer)}</p></div>'}</div>
-  ${k!='movie'?`<div style="margin:12px 0;display:flex;gap:8px;align-items:center"><button class="btn" id="pv">‹ Previous</button><button class="btn" id="nx">Next ›</button><span style="color:#fff9">Season ${s}, episode ${e}</span></div>`:''}
-  <h1 style="font:44px 'Bebas Neue';margin-top:16px">${esc(it.t)}</h1><div class="meta">${it.y} · ★ ${d.vote_average?.toFixed(1)} · ${d.genres.map(g=>esc(g.name)).join(', ')}</div><p style="margin:8px 0;max-width:760px">${esc(d.overview)}</p>
-  <div style="display:flex;gap:8px"><button class="btn" data-wl="${k}:${id}">${inWL(k,id)?'✓ In watchlist':'+ Watchlist'}</button><button class="btn" data-fv="${k}:${id}">${inFV(k,id)?'♥ Favorited':'♡ Favorite'}</button><button class="btn" id="sh">Share</button></div>
+  const SVI='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7 6.5h.01M7 17.5h.01"/></svg>';
+  A.innerHTML=`<main class="wm"><a class="wb" href="#/${k}/${id}">← Back to details</a><h1 class="wt">${esc(it.t)}</h1><div class="pl">${src?`<iframe id="pf" src="${esc(src)}" allowfullscreen referrerpolicy="origin" title="Player"></iframe>`:'<div style="padding:24px"><h3>Player unavailable</h3><p style="color:#fff9;max-width:420px;margin:6px auto 0">'+esc(noPlayer)+'</p></div>'}</div>
+  ${srcs.length?`<div class="sv"><button class="svb" id="svb" aria-label="Servers" aria-expanded="false" title="Select server">${SVI}<span>Servers</span><svg class="cv" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="svl" id="svl" hidden>${srcs.map((_,n)=>`<button class="${n==cur?'on':''}" data-s="${n}">Server ${n+1}</button>`).join('')}</div></div>`:''}
+  ${k!='movie'?`<div style="margin:12px 0;display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button class="btn" id="pv">‹ Previous</button><button class="btn" id="nx">Next ›</button><span style="color:#fff9">Season ${s}, episode ${e}</span></div>`:''}
   ${k!='movie'?'<div id="ep" style="margin-top:28px" data-w="1"></div>':''}</main>`;
-  $('#sh').onclick=()=>{navigator.clipboard?.writeText(location.href);$('#sh').textContent='Link copied'};
+  if(srcs.length){const l=$('#svl');const sb=$('#svb');sb.onclick=()=>{l.hidden=!l.hidden;sb.setAttribute('aria-expanded',String(!l.hidden))};l.onclick=ev=>{const b=ev.target.closest('[data-s]');if(!b)return;const n=+b.dataset.s;ls.set('cino:srv',n);const f=$('#pf');if(f)f.src=srcs[n];else location.reload();l.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x==b));l.hidden=true;sb.setAttribute('aria-expanded','false')}}
   if(k!='movie'){const eps=await episodes($('#ep'),k,id,d,+s,+e,n=>wurl(k,id,n.s,n.e));const i=eps.findIndex(x=>x.episode_number==e);
     $('#pv').disabled=i<1;$('#nx').disabled=i<0||i>=eps.length-1;$('#pv').onclick=()=>location.hash=wurl(k,id,s,eps[i-1].episode_number);$('#nx').onclick=()=>location.hash=wurl(k,id,s,eps[i+1].episode_number)}
 }
@@ -231,7 +240,7 @@ function legal(p){A.innerHTML=`<main style="max-width:680px;margin:auto"><h2>${p
 async function route(){
   clearInterval(timer);document.body.style.removeProperty('--amb');const h=decodeURIComponent(location.hash.slice(1)||'/'),p=h.split('/').filter(Boolean);window.scrollTo(0,0);
   document.querySelectorAll('.links a').forEach(a=>a.classList.toggle('on',a.dataset.n==h));$('#qx').hidden=!$('#q').value;
-  const [a,b,c,d]=p;
+  const [a,b,c,d]=p;document.body.classList.toggle('w',a=='watch');
   if(!a)return feed('home');if(a=='movies')return feed('movie');if(a=='provider')return providerPage(b,c);if(a=='tv'&&!b)return feed('tv');if(a=='anime'&&!b)return feed('anime');
   if(['movie','tv','anime'].includes(a))return details(a,b);
   if(a=='watch')return watch(b,c,k2(b,d),k3(b,d,p));
