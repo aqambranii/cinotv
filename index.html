@@ -4,9 +4,12 @@
   <script>
 /* Ads loader: settings ka "Enable Advertisements" toggle isse control karta hai */
 (function(){
-  var AD_SRC="//mp.hastilezeros.com/r0Q3CZqZ66ZdPjNw/nlXQL";
+  var AD_SRC="https://mp.hastilezeros.com/r0Q3CZqZ66ZdPjNw/nlXQL";
+  /* OFF sirf ek baar ke liye: toggle OFF -> reload -> is load par ads nahi. Agla refresh = ads wapas ON */
+  var offOnce=false;try{offOnce=sessionStorage.getItem("cino:adsoff")==="1";sessionStorage.removeItem("cino:adsoff")}catch(e){}
+  window.__adsOff=offOnce;
   window.__cinoAds={
-    enabled:function(){return true},
+    enabled:function(){return !window.__adsOff},
     on:function(){
       if(window.__realOpen){window.open=window.__realOpen;window.__realOpen=null}
       if(document.getElementById('cino-ad-script'))return;
@@ -19,7 +22,7 @@
       if(!window.__realOpen){window.__realOpen=window.open;window.open=function(){return null}}
     }
   };
-  if(window.__cinoAds.enabled())window.__cinoAds.on();
+  if(window.__cinoAds.enabled())window.__cinoAds.on();else window.__cinoAds.off();
 })();
 </script>
   <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-M9DXTCMK"></script>
@@ -285,7 +288,7 @@ const HM=location.protocol==='file:'||location.origin==='null';
 const CUR=()=>HM?(location.hash.slice(1).replace(/^\/+/,'/')||'/'):(location.pathname.replace(/\/index\.html$/,'')||'/');
 function go(u){u=String(u).replace(/^#/,'');if(HM){if(u==='/'){if(location.hash){history.pushState(null,'',location.pathname+location.search);route()}else route();return}if(location.hash==='#'+u)return route();location.hash='#'+u;return}if(u===location.pathname+location.search)return route();try{history.pushState(null,'',u)}catch(x){location.hash='#'+u;return}route()}
 document.addEventListener('click',e=>{if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;const a=e.target.closest('a[href^="/"]');if(!a||a.target||a.hasAttribute('download'))return;const h=a.getAttribute('href');if(h.startsWith('//'))return;e.preventDefault();go(h)});
-let S={theme:'navy',lang:'en-US',anim:true,autoplay:true,ads:true,name:'',region:'US',...ls.get('cino:s',{})},timer,ITEMS={};S.ads=true;
+let S={theme:'navy',lang:'en-US',anim:true,autoplay:true,ads:true,name:'',region:'US',...ls.get('cino:s',{})},timer,ITEMS={};S.ads=!window.__adsOff;
 const IMG=(p,s='w500')=>p?`https://image.tmdb.org/t/p/${s}${p}`:"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 450'%3E%3Crect width='300' height='450' fill='%2310121d'/%3E%3C/svg%3E";
 const cache=new Map();async function api(p,o={}){if(!CFG.TMDB_KEY)throw Error('nokey');const u=`https://api.themoviedb.org/3${p}?`+new URLSearchParams({api_key:CFG.TMDB_KEY,language:S.lang,...o});if(cache.has(u))return cache.get(u);const r=await fetch(u);if(!r.ok)throw Error(r.status);const j=await r.json();cache.set(u,j);return j}
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -402,7 +405,7 @@ async function watch(k,id,s,e){
   if(!ls.get('cino:hist_pause',false)){const pg=ls.get('cino:prog',[]).filter(x=>x.key!=k+id);pg.unshift({key:k+id,u:CUR(),t:it.t,p:it.p,l:k=='movie'?'Movie':`S${s} · E${e}`});ls.set('cino:prog',pg.slice(0,20))}
   const noPlayer=k==='anime'?'AniList par is anime ka matching ID nahi mila. Title ka English/Japanese naam verify karein.':'Is title ke liye player source load nahi ho saka.';
   const SVI='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7 6.5h.01M7 17.5h.01"/></svg>';
-  A.innerHTML=`<main class="wm"><a class="wb" href="/${k}/${id}">← Back to details</a><h1 class="wt">${esc(it.t)}</h1><div class="pl">${src?`<iframe id="pf" src="${esc(src)}" allowfullscreen sandbox="allow-scripts allow-same-origin allow-forms allow-presentation" referrerpolicy="origin" title="Player"></iframe>`:'<div style="padding:24px"><h3>Player unavailable</h3><p style="color:#fff9;max-width:420px;margin:6px auto 0">'+esc(noPlayer)+'</p></div>'}</div>
+  A.innerHTML=`<main class="wm"><a class="wb" href="/${k}/${id}">← Back to details</a><h1 class="wt">${esc(it.t)}</h1><div class="pl">${src?`<iframe id="pf" src="${esc(src)}" allowfullscreen referrerpolicy="origin" title="Player"></iframe>`:'<div style="padding:24px"><h3>Player unavailable</h3><p style="color:#fff9;max-width:420px;margin:6px auto 0">'+esc(noPlayer)+'</p></div>'}</div>
   ${srcs.length?`<div class="sv"><button class="svb" id="svb" aria-label="Servers" aria-expanded="false" title="Select server">${SVI}<span>Servers</span><svg class="cv" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="svl" id="svl" hidden>${srcs.map((server,n)=>`<button class="${n==cur?'on':''}" data-s="${n}">${server.name}</button>`).join('')}</div><p class="svhint">Having issues? <strong>Switch server</strong> — your pick becomes your default</p></div>`:''}
   ${k!='movie'?`<div style="margin:12px 0;display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button class="btn" id="pv">‹ Previous</button><button class="btn" id="nx">Next ›</button><span style="color:#fff9">Season ${s}, episode ${e}</span></div>`:''}
   ${k!='movie'?'<div id="ep" style="margin-top:28px" data-w="1"></div>':''}</main>`;
@@ -442,8 +445,6 @@ function settingsPage(){
 <label class="st-field">Display name<input id="stn" value="${esc(S.name||'')}" maxlength="24" placeholder="Guest"></label>
 <label class="st-field">Streaming region<select id="str">${Object.entries(REGIONS).map(([c,n])=>`<option value="${c}" ${c==S.region?'selected':''}>${n}</option>`).join('')}</select><small>Controls which services appear under “Browse by Provider”.</small></label>
 <div class="st-row st-split"><button class="st-btn" id="cwl" ${wl?'':'disabled'}>${confirmK=='wl'?'Click again to confirm':`Clear My List (${wl})`}</button><button class="st-btn" id="cfv" ${fv?'':'disabled'}>${confirmK=='fv'?'Click again to confirm':`Clear Favorites (${fv})`}</button></div></section>
-<section class="st-card"><div class="st-head">${ico('<path d="M7 4l13 8-13 8z"/>')}<div><h2>Playback</h2><p>Configure how your player behaves.</p></div></div>
-<div class="st-row"><div><b>Autoplay</b><p>Automatically play the next episode when one ends.</p></div>${tgl('sta',S.autoplay,'Autoplay')}</div></section>
 <section class="st-card"><div class="st-head">${ico('<path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 010 7"/>')}<div><h2>Ads</h2><p>Manage how advertisements are displayed on the site.</p></div></div>
 <div class="st-row"><div><b>Enable Advertisements</b><p>Ads help keep CinoTV free for everyone.</p></div>${tgl('stad',S.ads!==false,'Enable advertisements')}</div></section>
 <section class="st-card"><div class="st-head">${ico('<rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7 6.5h.01M7 17.5h.01"/>')}<div><h2>Servers</h2><p>Tap a server to make it your default. Arrows change the order in the player.</p></div></div>
@@ -454,8 +455,7 @@ function settingsPage(){
     const $$=id=>document.getElementById(id);
     $$('stn').oninput=e=>save('name',e.target.value.trim());
     $$('str').onchange=e=>{save('region',e.target.value);toast('Region set to '+REGIONS[e.target.value])};
-    $$('sta').onclick=()=>{save('autoplay',!S.autoplay);draw()};
-    $$('stad').onclick=()=>{const on=S.ads===false;S.ads=on;if(on)window.__cinoAds&&window.__cinoAds.on();else window.__cinoAds&&window.__cinoAds.off();toast(on?'Ads enabled':'Ads disabled until you refresh');draw()};
+    $$('stad').onclick=()=>{if(S.ads===false){S.ads=true;window.__adsOff=false;window.__cinoAds.on();toast('Ads enabled');draw();return}try{sessionStorage.setItem('cino:adsoff','1')}catch(e){}toast('Ads disabled until you refresh');setTimeout(()=>location.reload(),400)};
     $$('stp').onclick=()=>{ls.set('cino:hist_pause',!paused);draw()};
     $$('chs').onclick=()=>{ls.set('cino:prog',[]);toast('Watch history cleared');draw()};
     const wipe=(k,fn,label)=>{if(confirmK!=k){confirmK=k;draw();return}fn();confirmK=null;toast(label+' cleared');draw()};
