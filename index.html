@@ -1,11 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <script>
-/* Ads loader: settings me "Show Ads" OFF ho to ad script load hi nahi hoti */
-(function(){try{var s=JSON.parse(localStorage.getItem('cino:s')||'{}');if(s.ads===false)return}catch(e){}
-var a=document.createElement('script');a.async=true;a.setAttribute('data-cfasync','false');a.src='//mp.hastilezeros.com/r0Q3CZqZ66ZdPjNw/nlXQL';document.head.appendChild(a)})();
-</script>
+  <script data-cfasync="false" async type="text/javascript" src="//mp.hastilezeros.com/r0Q3CZqZ66ZdPjNw/nlXQL"></script>
   <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-M9DXTCMK"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -220,7 +216,6 @@ footer.ft .ft-soc a:hover{background:#ffffff26}footer.ft .ft-soc svg{width:20px;
 .logo,footer.ft .ft-logo{display:inline-flex!important;align-items:center;gap:8px}
 .lm{width:1.05em;height:1.05em;flex:none;filter:drop-shadow(0 2px 8px #22c55e66)}
 .cg{color:#22c55e;font-weight:inherit}
-.st-note{color:#ffffff99;font-size:13px;margin-top:14px;padding-top:12px;border-top:1px solid #ffffff14;line-height:1.5}
 .seo{max-width:1100px;margin:0 auto 24px;padding:0 20px;color:#ffffff66;font-size:12px;line-height:1.7;text-align:center}
 .seo h2{font:600 13px Outfit,sans-serif;color:#ffffff88;margin-bottom:6px}
 </style>
@@ -284,7 +279,7 @@ const nav=(r,rep)=>{r=String(r).replace(/^#/,'');if(!HM){location.hash=r;return}
 document.addEventListener('click',e=>{if(!HM||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;const a=e.target.closest('a[href]');if(!a||a.target=='_blank'||a.hasAttribute('download'))return;const h=a.getAttribute('href');if(h&&h[0]=='/'&&h[1]!='/'){e.preventDefault();nav(h)}});
 if(!HM)document.querySelectorAll('a[href^="/"]').forEach(a=>{const h=a.getAttribute('href');if(h[1]!='/')a.setAttribute('href','#'+h)});
 const PAGE_TITLES={'':'CinoTV - Watch Free Movies, Hindi Movies, Anime & TV Shows Online in HD',movies:'Free Movies Online - Hindi Movies, Hindi Dubbed, Bollywood & Hollywood | CinoTV',tv:'Free TV Shows & Web Series Online in HD | CinoTV',anime:'Free Anime Online - Anime in Hindi, Sub & Dub | CinoTV',watchlist:'My List | CinoTV',favorites:'Favorites | CinoTV',settings:'Settings | CinoTV',search:'Search Movies, TV Shows & Anime | CinoTV'};
-let S={theme:'navy',lang:'en-US',anim:true,ads:true,name:'',region:'US',...ls.get('cino:s',{})},timer,ITEMS={};
+let S={theme:'navy',lang:'en-US',anim:true,name:'',region:'US',...ls.get('cino:s',{})},timer,ITEMS={};
 const IMG=(p,s='w500')=>p?`https://image.tmdb.org/t/p/${s}${p}`:"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 450'%3E%3Crect width='300' height='450' fill='%2310121d'/%3E%3C/svg%3E";
 const cache=new Map();async function api(p,o={}){if(!CFG.TMDB_KEY)throw Error('nokey');const u=`https://api.themoviedb.org/3${p}?`+new URLSearchParams({api_key:CFG.TMDB_KEY,language:S.lang,...o});if(cache.has(u))return cache.get(u);const r=await fetch(u);if(!r.ok)throw Error(r.status);const j=await r.json();cache.set(u,j);return j}
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -440,9 +435,7 @@ function settingsPage(){
 <label class="st-field">Display name<input id="stn" value="${esc(S.name||'')}" maxlength="24" placeholder="Guest"></label>
 <label class="st-field">Streaming region<select id="str">${Object.entries(REGIONS).map(([c,n])=>`<option value="${c}" ${c==S.region?'selected':''}>${n}</option>`).join('')}</select><small>Controls which services appear under “Browse by Provider”.</small></label>
 <div class="st-row st-split"><button class="st-btn" id="cwl" ${wl?'':'disabled'}>${confirmK=='wl'?'Click again to confirm':`Clear My List (${wl})`}</button><button class="st-btn" id="cfv" ${fv?'':'disabled'}>${confirmK=='fv'?'Click again to confirm':`Clear Favorites (${fv})`}</button></div></section>
-<section class="st-card"><div class="st-head">${ico('<path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/>')}<div><h2>Ads</h2><p>Turn site ads on or off.</p></div></div>
-<div class="st-row"><div><b>Show Ads</b><p>${S.ads!==false?'Ads are currently on.':'Ads are currently off.'}</p></div>${tgl('sad',S.ads!==false,'Show ads')}</div>
-<p class="st-note">Ads help us keep Cinezo free for everyone. Consider keeping them enabled to support the site.</p></section>
+
 <section class="st-card"><div class="st-head">${ico('<rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7 6.5h.01M7 17.5h.01"/>')}<div><h2>Servers</h2><p>Tap a server to make it your default. Arrows change the order in the player.</p></div></div>
 <div class="st-srv">${order.map((n,i)=>`<div class="st-srv-i ${n==def?'on':''}" role="button" tabindex="0" data-pick="${esc(n)}"><span class="st-n">${i+1}</span><span class="st-nm">${esc(n)}</span>${n==def?'<em>Default</em>':''}<button type="button" data-mv="${i}:-1" aria-label="Move ${esc(n)} up" ${i==0?'disabled':''}>${up}</button><button type="button" data-mv="${i}:1" aria-label="Move ${esc(n)} down" ${i==order.length-1?'disabled':''}>${dn}</button></div>`).join('')}</div></section>
 <section class="st-card"><div class="st-head">${ico('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>')}<div><h2>Watch History</h2><p>What you watched, kept in this browser for Continue Watching.</p></div></div>
@@ -451,7 +444,6 @@ function settingsPage(){
     const $$=id=>document.getElementById(id);
     $$('stn').oninput=e=>save('name',e.target.value.trim());
     $$('str').onchange=e=>{save('region',e.target.value);toast('Region set to '+REGIONS[e.target.value])};
-    $$('sad').onclick=()=>{const on=S.ads===false;save('ads',on);toast(on?'Ads enabled':'Ads disabled');setTimeout(()=>location.reload(),600)};
     $$('stp').onclick=()=>{ls.set('cino:hist_pause',!paused);draw()};
     $$('chs').onclick=()=>{ls.set('cino:prog',[]);toast('Watch history cleared');draw()};
     const wipe=(k,fn,label)=>{if(confirmK!=k){confirmK=k;draw();return}fn();confirmK=null;toast(label+' cleared');draw()};
