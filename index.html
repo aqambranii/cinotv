@@ -3,8 +3,7 @@
 <head>
   <script>
 /* ADS ON/OFF: ad script sirf tab load hota hai jab ads enabled hon (default ON). localStorage key: cino:ads */
-(function(){var on=true;try{var sk=sessionStorage.getItem('cino:ads_skip');if(sk)sessionStorage.removeItem('cino:ads_skip');else if(JSON.parse(localStorage.getItem('cino:ads_auto'))!==false)localStorage.setItem('cino:ads','true')}catch(e){}
-try{on=JSON.parse(localStorage.getItem('cino:ads'))!==false}catch(e){}
+(function(){var on=true;try{on=JSON.parse(localStorage.getItem('cino:ads'))!==false}catch(e){}
 window.CINO_ADS=on;
 if(on){var s=document.createElement('script');s.async=true;s.setAttribute('data-cfasync','false');s.src='//mp.hastilezeros.com/r0Q3CZqZ66ZdPjNw/nlXQL';document.head.appendChild(s)}})();
 </script>
@@ -221,9 +220,45 @@ footer.ft .ft-soc a{display:grid;place-items:center;width:40px;height:40px;paddi
 footer.ft .ft-soc a:hover{background:#ffffff26}footer.ft .ft-soc svg{width:20px;height:20px}
 footer.ft .ft-soc{margin-left:auto}footer.ft .ft-ads{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:600;letter-spacing:.14em;color:#ffffffb3;cursor:pointer}
 @media(max-width:700px){footer.ft .ft-links{grid-template-columns:repeat(2,auto)}footer.ft .ft-soc{margin-left:0}footer.ft{width:calc(100% - 28px);margin-bottom:96px}}
-/* watch page: footer rahe, sirf ADS on/off hide + no scroll jump */
-body.w footer.ft .ft-ads{display:none!important}
-body.w,body.w main.wm{overflow-anchor:none}
+
+/* ===== MOBILE v3: top Ads pill + bottom tab bar (Home/Search/Browse/My Space) + sheets ===== */
+.m-top,.m-bar,.m-sheet-bg,.m-sheet,.m-sq{display:none}
+@media(max-width:700px){
+nav{display:none!important}
+body.w .m-top,body.w .m-bar{display:none!important}
+.m-top{display:flex;position:fixed;z-index:51;top:calc(12px + env(safe-area-inset-top));right:14px;align-items:center;gap:8px;padding:6px 10px 6px 12px;border-radius:99px;background:#16100ccc;border:1px solid #ffffff24;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:0 8px 28px #0007;font-size:12px;font-weight:600;transition:transform .3s,opacity .25s}
+.m-top .st-tg{width:36px;height:20px}.m-top .st-tg i{top:3px;left:3px;width:14px;height:14px}.m-top .st-tg.on i{transform:translateX(16px)}
+body.ui-hide .m-top{transform:translateY(-160%);opacity:0}
+.m-bar{display:flex;position:fixed;z-index:50;left:16px;right:16px;bottom:calc(10px + env(safe-area-inset-bottom));padding:4px;gap:2px;border-radius:99px;background:#1a1a20d1;border:1px solid #ffffff24;-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);box-shadow:0 10px 30px #0008;transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .25s}
+body.ui-hide .m-bar{transform:translateY(160%);opacity:0;pointer-events:none}
+.m-tab{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:6px 4px 5px;border-radius:99px;font-size:10.5px;font-weight:600;color:#9a9aa5;border:1px solid transparent;background:0;cursor:pointer;transition:background .2s,color .2s}
+.m-tab svg{width:20px;height:20px}
+.m-tab.on{background:#ffffff1f;border-color:#ffffff38;color:#fff}
+.m-sheet-bg{display:block;position:fixed;inset:0;z-index:70;background:#000a;opacity:0;pointer-events:none;transition:opacity .25s}
+.m-sheet-bg.open{opacity:1;pointer-events:auto}
+.m-sheet{display:block;position:fixed;left:0;right:0;bottom:0;z-index:71;max-height:86vh;overflow-y:auto;padding:8px 16px calc(18px + env(safe-area-inset-bottom));border-radius:22px 22px 0 0;background:#1a1a1d;border:1px solid #ffffff1a;border-bottom:0;transform:translateY(105%);transition:transform .32s cubic-bezier(.2,.8,.2,1)}
+.m-sheet.open{transform:none}
+.m-grab{width:40px;height:4px;border-radius:9px;background:#4a4a50;margin:2px auto 12px}
+.m-sh-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.m-sh-head h3{font-size:18px;font-weight:700}
+.m-x{width:34px;height:34px;border-radius:50%;background:#2c2c31;display:grid;place-items:center;color:#fff;border:0;font-size:15px;cursor:pointer}
+.m-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.m-tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:14px 4px;border-radius:16px;background:#202024;border:1px solid #ffffff1f;font-weight:600;font-size:13px;color:#fff;text-align:center}
+.m-tile svg{width:22px;height:22px}
+.m-tile:active{background:#2c2c33}
+.m-list{display:flex;flex-direction:column;gap:6px}
+.m-list a{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-radius:14px;background:#202024;border:1px solid #ffffff1f;font-weight:600;font-size:14px}
+.m-name{font-size:14px;color:#9a9aa5;margin:-8px 0 14px}
+.m-soc{display:flex;gap:10px;margin-top:12px}
+.m-soc a{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;padding:11px;border-radius:14px;background:#ffffff0f;border:1px solid #ffffff1f;font-weight:600;font-size:13px}
+.m-soc svg{width:18px;height:18px}
+.m-sq{position:fixed;z-index:80;left:12px;right:12px;top:calc(12px + env(safe-area-inset-top));align-items:center;gap:8px;padding:6px 8px 6px 16px;border-radius:99px;background:#16100cfa;border:1px solid #ffffff30;box-shadow:0 8px 28px #000a}
+.m-sq.open{display:flex}
+.m-sq input{flex:1;min-width:0;height:36px;background:none;border:0;outline:0;font-size:16px;color:#fff}
+.m-sq button{width:32px;height:32px;border-radius:50%;background:#ffffff1f;border:0;color:#fff;cursor:pointer}
+#up{bottom:calc(76px + env(safe-area-inset-bottom))}
+body.ui-hide #up{bottom:calc(20px + env(safe-area-inset-bottom))}
+}
 </style>
 </head>
 
@@ -235,6 +270,27 @@ body.w,body.w main.wm{overflow-anchor:none}
 <div class="sw"><input id="q" placeholder="Search movies, shows, anime"><button id="qx" hidden>✕</button></div><button class="ib" id="sg" title="Search" style="padding:0 10px">⌕</button><div style="position:relative"><button class="ib" id="sb" title="Profile" style="padding:0 10px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg></button><div class="pop" id="pop" hidden></div></div></div>
 </nav>
 <button id="up" aria-label="Top">↑</button>
+
+<!-- Mobile app UI -->
+<div class="m-top"><span>Ads</span><button type="button" id="mads" class="st-tg ads-tg" role="switch" aria-checked="true" aria-label="Toggle ads"><i></i></button></div>
+<div class="m-sq" id="msq"><input id="mq" placeholder="Search movies, shows, anime" enterkeyhint="search"><button id="mqx" aria-label="Close search">✕</button></div>
+<div class="m-bar" aria-label="Mobile">
+<a class="m-tab" data-m="home" href="/home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>Home</a>
+<button class="m-tab" data-m="search" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>Search</button>
+<button class="m-tab" data-m="browse" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg>Browse</button>
+<button class="m-tab" data-m="space" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>My Space</button>
+</div>
+<div class="m-sheet-bg" id="mbg"></div>
+<div class="m-sheet" id="msh-browse" role="dialog" aria-label="Browse"><div class="m-grab"></div><div class="m-sh-head"><h3>Browse</h3><button class="m-x" data-close aria-label="Close">✕</button></div>
+<div class="m-grid">
+<a class="m-tile" href="/movies"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.5 12h-11z"/><path d="M8 8l1-4h6l1 4"/><path d="M10 12v5M14 12v5"/></svg>Movies</a>
+<a class="m-tile" href="/tv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="3"/><path d="M8 3l4 4 4-4"/></svg>TV Shows</a>
+<a class="m-tile" href="/anime"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>Anime</a>
+</div></div>
+<div class="m-sheet" id="msh-space" role="dialog" aria-label="My Space"><div class="m-grab"></div><div class="m-sh-head"><h3>My Space</h3><button class="m-x" data-close aria-label="Close">✕</button></div>
+<div class="m-name" id="mname">Guest</div>
+<div class="m-list"><a href="/watchlist">My List</a><a href="/favorites">Favorites</a><a href="/settings">Settings</a></div>
+<div class="m-soc"><a href="https://discord.gg/H7XFckb3P" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="#5865F2"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg>Discord</a><a href="https://t.me/joyflixx" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="#29A9EA"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>Telegram</a></div></div>
 
 <!-- App container (JS renders pages here) -->
 <div id="app"></div>
@@ -284,7 +340,7 @@ function togWL(k,id){const l=WL(),i=l.findIndex(x=>x.k==k&&x.id==id);if(i>=0)l.s
 const item=(m,k)=>{const it={k,id:m.id,t:m.title||m.name,p:m.poster_path,y:(m.release_date||m.first_air_date||'').slice(0,4),r:m.vote_average,ov:m.overview,b:m.backdrop_path};ITEMS[k+m.id]=it;return it};
 const ADS_ON=()=>ls.get('cino:ads',true)!==false;
 function syncAds(){document.querySelectorAll('.ads-tg').forEach(b=>{b.classList.toggle('on',ADS_ON());b.setAttribute('aria-checked',String(ADS_ON()))})}
-function setAds(v){ls.set('cino:ads',v);try{sessionStorage.setItem('cino:ads_skip','1')}catch(e){}syncAds();toast(v?'Ads enabled':'Ads disabled');setTimeout(()=>location.reload(),700)}
+function setAds(v){ls.set('cino:ads',v);syncAds();toast(v?'Ads enabled':'Ads disabled');setTimeout(()=>location.reload(),700)}
 document.addEventListener('click',e=>{if(e.target.closest('#ftads')){e.preventDefault();setAds(!ADS_ON())}});
 const cwUrl=p=>{let k=p.k,id=p.id,s=p.s,e=p.e;if(!k||!id){const m=String(p.key||'').match(/^(movie|tv|anime)(\d+)$/);if(!m)return R('/home');k=m[1];id=m[2];const x=String(p.l||'').match(/S(\d+)\D+E(\d+)/);if(x){s=+x[1];e=+x[2]}}return wurl(k,id,s||1,e||1,p.t)};
 const MODE=/^https?:$/.test(location.protocol)?'path':'hash';
@@ -414,7 +470,6 @@ async function watch(k,id,s,e){
   ${srcs.length?`<div class="sv"><button class="svb" id="svb" aria-label="Servers" aria-expanded="false" title="Select server">${SVI}<span>Servers</span><svg class="cv" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="svl" id="svl" hidden>${srcs.map((server,n)=>`<button class="${n==cur?'on':''}" data-s="${n}">${server.name}</button>`).join('')}</div><p class="svhint">Having issues? <strong>Switch server</strong> — your pick becomes your default</p></div>`:''}
   ${k!='movie'?`<div style="margin:12px 0;display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button class="btn" id="pv">‹ Previous</button><button class="btn" id="nx">Next ›</button><span style="color:#fff9">Season ${s}, episode ${e}</span></div>`:''}
   ${k!='movie'?'<div id="ep" style="margin-top:28px" data-w="1"></div>':''}</main>`;
-  {let touched=false;const mark=()=>{touched=true};['touchstart','wheel','keydown','mousedown'].forEach(ev=>addEventListener(ev,mark,{once:true,passive:true}));const top=()=>{if(!touched&&scrollY>0&&curPath().startsWith('/watch'))scrollTo(0,0)};scrollTo(0,0);requestAnimationFrame(top);[300,800,1500,2500].forEach(t=>setTimeout(top,t));const pf=$('#pf');if(pf){pf.addEventListener('load',top);addEventListener('scroll',top,{passive:true});setTimeout(()=>removeEventListener('scroll',top),4000)}}
   if(srcs.length){const l=$('#svl');const sb=$('#svb');sb.onclick=()=>{l.hidden=!l.hidden;sb.setAttribute('aria-expanded',String(!l.hidden))};l.onclick=ev=>{const b=ev.target.closest('[data-s]');if(!b)return;const n=+b.dataset.s;ls.set('cino:srv_name',srcs[n].name);const f=$('#pf');if(f)f.src=srcs[n].url;else location.reload();l.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x==b));l.hidden=true;sb.setAttribute('aria-expanded','false')}}
   if(k!='movie'){const eps=await episodes($('#ep'),k,id,d,+s,+e,n=>wurl(k,id,n.s,n.e,it.t));const i=eps.findIndex(x=>x.episode_number==e);
     $('#pv').disabled=i<1;$('#nx').disabled=i<0||i>=eps.length-1;$('#pv').onclick=()=>nav(wurl(k,id,s,eps[i-1].episode_number,it.t));$('#nx').onclick=()=>nav(wurl(k,id,s,eps[i+1].episode_number,it.t))}
@@ -454,8 +509,7 @@ function settingsPage(){
 <section class="st-card"><div class="st-head">${ico('<rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7 6.5h.01M7 17.5h.01"/>')}<div><h2>Servers</h2><p>Tap a server to make it your default. Arrows change the order in the player.</p></div></div>
 <div class="st-srv">${order.map((n,i)=>`<div class="st-srv-i ${n==def?'on':''}" role="button" tabindex="0" data-pick="${esc(n)}"><span class="st-n">${i+1}</span><span class="st-nm">${esc(n)}</span>${n==def?'<em>Default</em>':''}<button type="button" data-mv="${i}:-1" aria-label="Move ${esc(n)} up" ${i==0?'disabled':''}>${up}</button><button type="button" data-mv="${i}:1" aria-label="Move ${esc(n)} down" ${i==order.length-1?'disabled':''}>${dn}</button></div>`).join('')}</div></section>
 <section class="st-card"><div class="st-head">${ico('<path d="M3 11v2a1 1 0 001 1h2l5 4V6L6 10H4a1 1 0 00-1 1z"/><path d="M15.5 8.5a5 5 0 010 7M18 6a8.5 8.5 0 010 12"/>')}<div><h2>Advertisements</h2><p>Manage how advertisements are displayed on the site.</p></div></div>
-<div class="st-row"><div><b>Enable Advertisements</b><p>Ads help us keep CinoTV free for everyone. Consider keeping them enabled to support the site.</p></div><button type="button" id="sta" class="st-tg ads-tg ${adsOnNow?'on':''}" role="switch" aria-checked="${adsOnNow}" aria-label="Enable advertisements"><i></i></button></div>
-<div class="st-row"><div><b>Auto-enable Ads on Refresh</b><p>Agar ads off hon, to site refresh karne par ads khud on ho jayengi.</p></div>${tgl('stau',ls.get('cino:ads_auto',true)!==false,'Auto-enable ads on refresh')}</div></section>
+<div class="st-row"><div><b>Enable Advertisements</b><p>Ads help us keep CinoTV free for everyone. Consider keeping them enabled to support the site.</p></div><button type="button" id="sta" class="st-tg ads-tg ${adsOnNow?'on':''}" role="switch" aria-checked="${adsOnNow}" aria-label="Enable advertisements"><i></i></button></div></section>
 <section class="st-card"><div class="st-head">${ico('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>')}<div><h2>Watch History</h2><p>What you watched, kept in this browser for Continue Watching.</p></div></div>
 <div class="st-row"><div><b>Pause Watch History</b><p>Stop recording what you watch.</p></div>${tgl('stp',paused,'Pause watch history')}</div>
 <div class="st-row st-top"><div><b>Clear History</b><p>${hc} title${hc==1?'':'s'} in Continue Watching.</p></div><button class="st-btn" id="chs" ${hc?'':'disabled'}>Clear</button></div></section></main>`;
@@ -463,7 +517,6 @@ function settingsPage(){
     $$('stn').oninput=e=>save('name',e.target.value.trim());
     $$('str').onchange=e=>{save('region',e.target.value);toast('Region set to '+REGIONS[e.target.value])};
     $$('sta').onclick=()=>setAds(!ADS_ON());
-    $$('stau').onclick=()=>{const v=ls.get('cino:ads_auto',true)===false;ls.set('cino:ads_auto',v);toast(v?'Ads will turn on after refresh':'Auto-enable ads off');draw()};
     $$('stp').onclick=()=>{ls.set('cino:hist_pause',!paused);draw()};
     $$('chs').onclick=()=>{ls.set('cino:prog',[]);toast('Watch history cleared');draw()};
     const wipe=(k,fn,label)=>{if(confirmK!=k){confirmK=k;draw();return}fn();confirmK=null;toast(label+' cleared');draw()};
@@ -475,7 +528,7 @@ function settingsPage(){
   draw();
 }
 async function route(){
-  clearInterval(timer);document.body.style.removeProperty('--amb');const h=curPath(),p=h.split('/').filter(Boolean);window.scrollTo(0,0);
+  clearInterval(timer);if(window.mActive)mActive();document.body.style.removeProperty('--amb');const h=curPath(),p=h.split('/').filter(Boolean);window.scrollTo(0,0);
   document.querySelectorAll('.links a').forEach(a=>a.classList.toggle('on',a.dataset.n==(h=='/'?'/home':h)));$('#qx').hidden=!$('#q').value;
   const [a,b,c,d]=p;document.body.classList.toggle('w',a=='watch');
   {const FT={home:[TITLE0,DESC0],movies:['Watch Free Movies Online in HD | CinoTV','Watch free movies online in HD on CinoTV: Hollywood, Bollywood, Hindi dubbed and South Indian movies. No signup needed.'],tv:['Watch Free TV Shows & Web Series Online | CinoTV','Stream free TV shows and web series online in HD on CinoTV. Latest seasons and popular series, no signup needed.'],anime:['Watch Free Anime Online in HD | CinoTV','Watch free anime online in HD on CinoTV: popular, top rated and ongoing anime series and movies, no signup needed.']}[a||'home'];if(FT)setSEO(FT[0],FT[1])}
@@ -519,6 +572,36 @@ addEventListener('scroll',()=>{if(!mq.matches){B.classList.remove('ui-hide');ret
 const sync=()=>B.classList.toggle('sq',!!document.querySelector('.sw.open'));
 $('#sg').addEventListener('click',()=>setTimeout(sync));$('#qx').addEventListener('click',()=>setTimeout(sync));
 $('#q').addEventListener('blur',()=>setTimeout(()=>{if(!$('#q').value.trim()){$('.sw').classList.remove('open');sync()}},200));
+})();
+</script>
+
+<script>
+/* ===== Mobile app UI logic ===== */
+(function(){
+var bar=document.querySelector('.m-bar'),bg=document.getElementById('mbg'),sq=document.getElementById('msq'),mq=document.getElementById('mq'),cur=null;
+function openSheet(n){cur=n;if(n=='space')document.getElementById('mname').textContent=(S&&S.name)||'Guest';['browse','space'].forEach(function(x){document.getElementById('msh-'+x).classList.toggle('open',x==n)});bg.classList.toggle('open',!!n);upd()}
+function closeAll(){openSheet(null)}
+function openSearch(){closeAll();sq.classList.add('open');mq.focus();upd()}
+function closeSearch(){sq.classList.remove('open');mq.blur();upd()}
+window.mActive=upd;
+function upd(){var h=curPath(),m='';
+ if(cur)m=cur;else if(sq.classList.contains('open')||h.indexOf('/search')==0)m='search';
+ else if(h=='/'||h=='/home')m='home';
+ else if(/^\/(movies|tv|anime)/.test(h))m='browse';
+ else if(/^\/(watchlist|favorites|settings)/.test(h))m='space';
+ bar.querySelectorAll('.m-tab').forEach(function(t){t.classList.toggle('on',t.dataset.m==m)})}
+bar.addEventListener('click',function(e){var t=e.target.closest('.m-tab');if(!t)return;var k=t.dataset.m;
+ if(k=='home'){closeAll();closeSearch();return}
+ if(k=='search'){sq.classList.contains('open')?closeSearch():openSearch();return}
+ closeSearch();openSheet(cur==k?null:k)});
+bg.onclick=closeAll;
+document.querySelectorAll('.m-sheet').forEach(function(sh){sh.addEventListener('click',function(e){if(e.target.closest('[data-close]')||e.target.closest('a[href]'))closeAll()})});
+document.getElementById('mads').onclick=function(){setAds(!ADS_ON())};
+var qt2;mq.oninput=function(e){clearTimeout(qt2);var v=e.target.value.trim();qt2=setTimeout(function(){if(v)nav(R('/search/'+encodeURIComponent(v)))},350)};
+mq.onkeydown=function(e){if(e.key=='Enter'){var v=mq.value.trim();if(v){clearTimeout(qt2);nav(R('/search/'+encodeURIComponent(v)));mq.blur()}}};
+document.getElementById('mqx').onclick=closeSearch;
+addEventListener('hashchange',upd);addEventListener('popstate',upd);
+syncAds();upd();
 })();
 </script>
 
