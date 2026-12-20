@@ -222,9 +222,14 @@ footer.ft .ft-soc{margin-left:auto}footer.ft .ft-ads{display:flex;align-items:ce
 @media(max-width:700px){footer.ft .ft-links{grid-template-columns:repeat(2,auto)}footer.ft .ft-soc{margin-left:0}footer.ft{width:calc(100% - 28px);margin-bottom:96px}}
 
 /* ===== MOBILE v3: top Ads pill + bottom tab bar (Home/Search/Browse/My Space) + sheets ===== */
+.m-top,.m-bar,.m-sheet-bg,.m-sheet,.m-sq{display:none}
 @media(max-width:700px){
 nav{display:none!important}
-body.w body.ui-hide .m-bar{display:flex;position:fixed;z-index:50;left:16px;right:16px;bottom:calc(10px + env(safe-area-inset-bottom));padding:4px;gap:2px;border-radius:99px;background:#1a1a20d1;border:1px solid #ffffff24;-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);box-shadow:0 10px 30px #0008;transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .25s}
+body.w .m-top,body.w .m-bar{display:none!important}
+.m-top{display:flex;position:fixed;z-index:51;top:calc(12px + env(safe-area-inset-top));right:14px;align-items:center;gap:8px;padding:6px 10px 6px 12px;border-radius:99px;background:#16100ccc;border:1px solid #ffffff24;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:0 8px 28px #0007;font-size:12px;font-weight:600;transition:transform .3s,opacity .25s}
+.m-top .st-tg{width:36px;height:20px}.m-top .st-tg i{top:3px;left:3px;width:14px;height:14px}.m-top .st-tg.on i{transform:translateX(16px)}
+body.ui-hide .m-top{transform:translateY(-160%);opacity:0}
+.m-bar{display:flex;position:fixed;z-index:50;left:16px;right:16px;bottom:calc(10px + env(safe-area-inset-bottom));padding:4px;gap:2px;border-radius:99px;background:#1a1a20d1;border:1px solid #ffffff24;-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);box-shadow:0 10px 30px #0008;transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .25s}
 body.ui-hide .m-bar{transform:translateY(160%);opacity:0;pointer-events:none}
 .m-tab{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:6px 4px 5px;border-radius:99px;font-size:10.5px;font-weight:600;color:#9a9aa5;border:1px solid transparent;background:0;cursor:pointer;transition:background .2s,color .2s}
 .m-tab svg{width:20px;height:20px}
@@ -267,6 +272,7 @@ body.ui-hide #up{bottom:calc(20px + env(safe-area-inset-bottom))}
 <button id="up" aria-label="Top">↑</button>
 
 <!-- Mobile app UI -->
+<div class="m-top"><span>Ads</span><button type="button" id="mads" class="st-tg ads-tg" role="switch" aria-checked="true" aria-label="Toggle ads"><i></i></button></div>
 <div class="m-sq" id="msq"><input id="mq" placeholder="Search movies, shows, anime" enterkeyhint="search"><button id="mqx" aria-label="Close search">✕</button></div>
 <div class="m-bar" aria-label="Mobile">
 <a class="m-tab" data-m="home" href="/home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>Home</a>
@@ -590,6 +596,7 @@ bar.addEventListener('click',function(e){var t=e.target.closest('.m-tab');if(!t)
  closeSearch();openSheet(cur==k?null:k)});
 bg.onclick=closeAll;
 document.querySelectorAll('.m-sheet').forEach(function(sh){sh.addEventListener('click',function(e){if(e.target.closest('[data-close]')||e.target.closest('a[href]'))closeAll()})});
+document.getElementById('mads').onclick=function(){setAds(!ADS_ON())};
 var qt2;mq.oninput=function(e){clearTimeout(qt2);var v=e.target.value.trim();qt2=setTimeout(function(){if(v)nav(R('/search/'+encodeURIComponent(v)))},350)};
 mq.onkeydown=function(e){if(e.key=='Enter'){var v=mq.value.trim();if(v){clearTimeout(qt2);nav(R('/search/'+encodeURIComponent(v)));mq.blur()}}};
 document.getElementById('mqx').onclick=closeSearch;
