@@ -221,44 +221,65 @@ footer.ft .ft-soc a:hover{background:#ffffff26}footer.ft .ft-soc svg{width:20px;
 footer.ft .ft-soc{margin-left:auto}footer.ft .ft-ads{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:600;letter-spacing:.14em;color:#ffffffb3;cursor:pointer}
 @media(max-width:700px){footer.ft .ft-links{grid-template-columns:repeat(2,auto)}footer.ft .ft-soc{margin-left:0}footer.ft{width:calc(100% - 28px);margin-bottom:96px}}
 
-/* ===== MOBILE v3: top Ads pill + bottom tab bar (Home/Search/Browse/My Space) + sheets ===== */
-.m-top,.m-bar,.m-sheet-bg,.m-sheet,.m-sq{display:none}
+/* ===== MOBILE v4: top pill (search + ads) + docked bottom bar (Home/Movies/TV/Anime) ===== */
+.m-top,.m-bar,.m-sq{display:none}
+.hsoc{position:absolute;z-index:3;left:50%;transform:translateX(-50%);bottom:90px;display:flex;gap:10px}
+.hsoc a{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#0006;border:1px solid #ffffff38;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);transition:background .2s,transform .15s}
+.hsoc a:hover{background:#ffffff29;transform:translateY(-2px)}
+.hsoc svg{width:21px;height:21px}
 @media(max-width:700px){
 nav{display:none!important}
 body.w .m-top,body.w .m-bar{display:none!important}
-.m-top{display:flex;position:fixed;z-index:51;top:calc(12px + env(safe-area-inset-top));right:14px;align-items:center;gap:8px;padding:6px 10px 6px 12px;border-radius:99px;background:#16100ccc;border:1px solid #ffffff24;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:0 8px 28px #0007;font-size:12px;font-weight:600;transition:transform .3s,opacity .25s}
+.m-top{display:flex;position:fixed;z-index:51;top:calc(12px + env(safe-area-inset-top));right:14px;align-items:center;gap:6px;padding:4px 12px 4px 4px;border-radius:99px;background:#16100ccc;border:1px solid #ffffff24;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:0 8px 28px #0007;font-size:12px;font-weight:600}
+.m-top .mts{width:34px;height:34px;border-radius:50%;background:0;border:0;color:#fff;font-size:20px;cursor:pointer;display:grid;place-items:center}
+.m-top .mta{display:flex;align-items:center;gap:8px;padding-left:10px;border-left:1px solid #ffffff2e}
 .m-top .st-tg{width:36px;height:20px}.m-top .st-tg i{top:3px;left:3px;width:14px;height:14px}.m-top .st-tg.on i{transform:translateX(16px)}
-body.ui-hide .m-top{transform:translateY(-160%);opacity:0}
-.m-bar{display:flex;position:fixed;z-index:50;left:16px;right:16px;bottom:calc(10px + env(safe-area-inset-bottom));padding:4px;gap:2px;border-radius:99px;background:#1a1a20d1;border:1px solid #ffffff24;-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);box-shadow:0 10px 30px #0008;transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .25s}
-body.ui-hide .m-bar{transform:translateY(160%);opacity:0;pointer-events:none}
-.m-tab{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:6px 4px 5px;border-radius:99px;font-size:10.5px;font-weight:600;color:#9a9aa5;border:1px solid transparent;background:0;cursor:pointer;transition:background .2s,color .2s}
+.m-bar{display:flex;position:fixed;z-index:50;left:0;right:0;bottom:0;padding:6px 8px calc(6px + env(safe-area-inset-bottom));gap:4px;background:#0e0e12f0;border-top:1px solid #ffffff1f;-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px)}
+.m-tab{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:6px 4px 5px;border-radius:99px;font-size:10.5px;font-weight:600;color:#9a9aa5;border:1px solid transparent;transition:background .2s,color .2s}
 .m-tab svg{width:20px;height:20px}
 .m-tab.on{background:#ffffff1f;border-color:#ffffff38;color:#fff}
-.m-sheet-bg{display:block;position:fixed;inset:0;z-index:70;background:#000a;opacity:0;pointer-events:none;transition:opacity .25s}
-.m-sheet-bg.open{opacity:1;pointer-events:auto}
-.m-sheet{display:block;position:fixed;left:0;right:0;bottom:0;z-index:71;max-height:86vh;overflow-y:auto;padding:8px 16px calc(18px + env(safe-area-inset-bottom));border-radius:22px 22px 0 0;background:#1a1a1d;border:1px solid #ffffff1a;border-bottom:0;transform:translateY(105%);transition:transform .32s cubic-bezier(.2,.8,.2,1)}
-.m-sheet.open{transform:none}
-.m-grab{width:40px;height:4px;border-radius:9px;background:#4a4a50;margin:2px auto 12px}
-.m-sh-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
-.m-sh-head h3{font-size:18px;font-weight:700}
-.m-x{width:34px;height:34px;border-radius:50%;background:#2c2c31;display:grid;place-items:center;color:#fff;border:0;font-size:15px;cursor:pointer}
-.m-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.m-tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:14px 4px;border-radius:16px;background:#202024;border:1px solid #ffffff1f;font-weight:600;font-size:13px;color:#fff;text-align:center}
-.m-tile svg{width:22px;height:22px}
-.m-tile:active{background:#2c2c33}
-.m-list{display:flex;flex-direction:column;gap:6px}
-.m-list a{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-radius:14px;background:#202024;border:1px solid #ffffff1f;font-weight:600;font-size:14px}
-.m-name{font-size:14px;color:#9a9aa5;margin:-8px 0 14px}
-.m-soc{display:flex;gap:10px;margin-top:12px}
-.m-soc a{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;padding:11px;border-radius:14px;background:#ffffff0f;border:1px solid #ffffff1f;font-weight:600;font-size:13px}
-.m-soc svg{width:18px;height:18px}
 .m-sq{position:fixed;z-index:80;left:12px;right:12px;top:calc(12px + env(safe-area-inset-top));align-items:center;gap:8px;padding:6px 8px 6px 16px;border-radius:99px;background:#16100cfa;border:1px solid #ffffff30;box-shadow:0 8px 28px #000a}
 .m-sq.open{display:flex}
 .m-sq input{flex:1;min-width:0;height:36px;background:none;border:0;outline:0;font-size:16px;color:#fff}
 .m-sq button{width:32px;height:32px;border-radius:50%;background:#ffffff1f;border:0;color:#fff;cursor:pointer}
-#up{bottom:calc(76px + env(safe-area-inset-bottom))}
-body.ui-hide #up{bottom:calc(20px + env(safe-area-inset-bottom))}
+#up{bottom:calc(84px + env(safe-area-inset-bottom))}
+.hsoc{position:relative;left:auto;bottom:auto;transform:none;justify-content:center;margin-top:16px}
+.hsoc a{width:36px;height:36px}
 }
+/* ===== Full-screen watch page: player fills screen, Servers on top ===== */
+body.w{overflow:hidden}body.w footer,body.w #up{display:none!important}
+.wm.wpf{position:fixed;inset:0;z-index:60;max-width:none;width:100%;margin:0;padding:0;display:flex;flex-direction:column;background:#000;overflow:hidden}
+.wpf-bar{flex:0 0 auto;display:flex;align-items:center;gap:10px;padding:calc(8px + env(safe-area-inset-top)) 14px 8px;background:#000;border-bottom:1px solid #ffffff14;position:relative;z-index:3}
+.wpf-back{flex:0 0 auto;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#ffffff1a;color:#fff;font-size:20px;line-height:1}
+.wpf-back:hover{background:#ffffff30}
+.wpf-title{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:700 16px/1.2 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+.wpf-ep{display:flex;align-items:center;gap:6px;flex:0 0 auto}
+.wpf-nb,.wpf-eb{height:34px;border-radius:8px;border:1px solid #444;background:#17191d;color:#fff;cursor:pointer}
+.wpf-nb{width:32px;font-size:18px;line-height:1}.wpf-eb{padding:0 12px;font-size:13px;font-weight:600}.wpf-nb:disabled{opacity:.35;cursor:default}
+.wpf-sv{margin:0!important;flex:0 0 auto;align-items:flex-end}
+.wpf-sv .svb{height:38px;padding:0 14px;font-size:14px}
+.wpf-sv .svl{top:46px;left:auto;right:0;transform:none}
+.wm.wpf .pl{flex:1 1 auto;min-height:0;width:100%;aspect-ratio:auto;border-radius:0}
+.wpf-eps{position:absolute;z-index:4;left:0;right:0;top:calc(56px + env(safe-area-inset-top));bottom:0;overflow-y:auto;background:#07080ff7;padding:16px 18px 30px}
+.wpf-eps[hidden]{display:none}
+@media(max-width:700px){
+.wpf-bar{gap:8px;padding:calc(6px + env(safe-area-inset-top)) 10px 6px;flex-wrap:wrap}
+.wpf-title{font-size:14px}
+.wpf-ep{order:3;width:100%;flex:1 0 100%}.wpf-eb{flex:1}
+.wpf-sv .svb{height:34px;padding:0 12px;font-size:13px}
+.wpf-eps{top:calc(100px + env(safe-area-inset-top))}
+}
+/* ===== Telegram join popup ===== */
+.jp-back{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:20px;background:#000c}
+.jp-card{width:min(400px,100%);padding:30px 26px 26px;border-radius:14px;background:#1b1b1d;text-align:center;box-shadow:0 30px 80px #000b}
+.jp-ico{width:68px;height:68px;margin:0 auto 16px;border-radius:50%;display:grid;place-items:center;background:#26a5e4;box-shadow:0 10px 30px #26a5e473}
+.jp-ico svg{width:34px;height:34px;fill:#fff}
+.jp-card h2{font:700 22px/1.2 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;margin:0 0 10px;color:#fff}
+.jp-card p{margin:0 0 22px;color:#ffffffd0;font-size:15px;line-height:1.5}
+.jp-btns{display:flex;gap:10px}
+.jp-btns a,.jp-btns button{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:42px;border:0;border-radius:4px;font-weight:700;font-size:15px;color:#fff;cursor:pointer}
+.jp-btns a{background:#1ba0e2}.jp-btns a svg{width:16px;height:16px;fill:#fff}.jp-btns button{background:#3a3a3d}
+.jp-btns a:hover{filter:brightness(1.1)}.jp-btns button:hover{background:#4a4a4e}
 </style>
 </head>
 
@@ -267,37 +288,26 @@ body.ui-hide #up{bottom:calc(20px + env(safe-area-inset-bottom))}
 <!-- Header: logo + nav -->
 <a class="logo lg" href="/home" aria-label="CinoTV"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="6" width="28" height="20" rx="6" fill="#22c55e"/><path d="M13 11.5v9l8-4.5z" fill="#fff"/></svg><span><b>CINO</b>TV</span></a>
 <nav><button class="ib" id="menu">☰</button><div class="pill"><div class="links"><a href="/home" data-n="/home">Home</a><a href="/movies" data-n="/movies">Movies</a><a href="/tv" data-n="/tv">TV</a><a href="/anime" data-n="/anime">Anime</a><a href="/watchlist" data-n="/watchlist">My List</a></div>
-<div class="sw"><input id="q" placeholder="Search movies, shows, anime"><button id="qx" hidden>✕</button></div><button class="ib" id="sg" title="Search" style="padding:0 10px">⌕</button><div style="position:relative"><button class="ib" id="sb" title="Profile" style="padding:0 10px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg></button><div class="pop" id="pop" hidden></div></div></div>
+<div class="sw"><input id="q" placeholder="Search movies, shows, anime"><button id="qx" hidden>✕</button></div><button class="ib" id="sg" title="Search" style="padding:0 10px">⌕</button></div>
 </nav>
 <button id="up" aria-label="Top">↑</button>
 
 <!-- Mobile app UI -->
-<div class="m-top"><span>Ads</span><button type="button" id="mads" class="st-tg ads-tg" role="switch" aria-checked="true" aria-label="Toggle ads"><i></i></button></div>
+<div class="m-top"><button class="mts" id="mts" aria-label="Search">⌕</button><div class="mta"><span>Ads</span><button type="button" id="mads" class="st-tg ads-tg" role="switch" aria-checked="true" aria-label="Toggle ads"><i></i></button></div></div>
 <div class="m-sq" id="msq"><input id="mq" placeholder="Search movies, shows, anime" enterkeyhint="search"><button id="mqx" aria-label="Close search">✕</button></div>
-<div class="m-bar" aria-label="Mobile">
+<nav class="m-bar" aria-label="Mobile">
 <a class="m-tab" data-m="home" href="/home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>Home</a>
-<button class="m-tab" data-m="search" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>Search</button>
-<button class="m-tab" data-m="browse" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg>Browse</button>
-<button class="m-tab" data-m="space" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>My Space</button>
-</div>
-<div class="m-sheet-bg" id="mbg"></div>
-<div class="m-sheet" id="msh-browse" role="dialog" aria-label="Browse"><div class="m-grab"></div><div class="m-sh-head"><h3>Browse</h3><button class="m-x" data-close aria-label="Close">✕</button></div>
-<div class="m-grid">
-<a class="m-tile" href="/movies"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.5 12h-11z"/><path d="M8 8l1-4h6l1 4"/><path d="M10 12v5M14 12v5"/></svg>Movies</a>
-<a class="m-tile" href="/tv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="3"/><path d="M8 3l4 4 4-4"/></svg>TV Shows</a>
-<a class="m-tile" href="/anime"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>Anime</a>
-</div></div>
-<div class="m-sheet" id="msh-space" role="dialog" aria-label="My Space"><div class="m-grab"></div><div class="m-sh-head"><h3>My Space</h3><button class="m-x" data-close aria-label="Close">✕</button></div>
-<div class="m-name" id="mname">Guest</div>
-<div class="m-list"><a href="/watchlist">My List</a><a href="/favorites">Favorites</a><a href="/settings">Settings</a></div>
-<div class="m-soc"><a href="https://discord.gg/H7XFckb3P" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="#5865F2"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg>Discord</a><a href="https://t.me/joyflixx" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="#29A9EA"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>Telegram</a></div></div>
+<a class="m-tab" data-m="movies" href="/movies"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.5 12h-11z"/><path d="M8 8l1-4h6l1 4"/><path d="M10 12v5M14 12v5"/></svg>Movies</a>
+<a class="m-tab" data-m="tv" href="/tv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="3"/><path d="M8 3l4 4 4-4"/></svg>TV</a>
+<a class="m-tab" data-m="anime" href="/anime"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>Anime</a>
+</nav>
 
 <!-- App container (JS renders pages here) -->
 <div id="app"></div>
 
 <!-- Footer -->
 <footer class="ft"><div class="ft-top"><div class="ft-brand"><a class="ft-logo" href="/home" aria-label="CinoTV"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="6" width="28" height="20" rx="6" fill="#22c55e"/><path d="M13 11.5v9l8-4.5z" fill="#fff"/></svg><span><b>CINO</b>TV</span></a><p>CinoTV does not host, store, or distribute any media files. All content is sourced from third-party providers.</p><p class="ft-kw">Watch free movies online, Hindi movies free, Hindi dubbed movies, free anime, anime in Hindi, free TV shows, web series, Bollywood, Hollywood, South Indian and K-drama in HD on CinoTV.</p></div>
-<div class="ft-links" role="navigation" aria-label="Footer"><a href="/home">Home</a><a href="/movies">Movies</a><a href="/tv">TV Shows</a><a href="/anime">Anime</a><a href="/watchlist">My List</a><a href="/favorites">Favorites</a><a href="/settings">Settings</a><a href="https://discord.gg/H7XFckb3P" target="_blank" rel="noopener noreferrer">Discord</a><a href="https://t.me/joyflixx" target="_blank" rel="noopener noreferrer">Telegram</a></div></div>
+<div class="ft-links" role="navigation" aria-label="Footer"><a href="/home">Home</a><a href="/movies">Movies</a><a href="/tv">TV Shows</a><a href="/anime">Anime</a><a href="/watchlist">My List</a><a href="/favorites">Favorites</a><a href="https://discord.gg/H7XFckb3P" target="_blank" rel="noopener noreferrer">Discord</a><a href="https://t.me/joyflixx" target="_blank" rel="noopener noreferrer">Telegram</a></div></div>
 <div class="ft-bot"><span>&copy; <span id="yr"></span> CinoTV &middot; Made for movie nights</span><div class="ft-soc"><a href="https://t.me/joyflixx" target="_blank" rel="noopener noreferrer" aria-label="Telegram" title="Telegram"><svg viewBox="0 0 24 24" fill="#29A9EA"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></a><a href="https://discord.gg/H7XFckb3P" target="_blank" rel="noopener noreferrer" aria-label="Discord" title="Discord"><svg viewBox="0 0 24 24" fill="#5865F2"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg></a></div><label class="ft-ads"><span>ADS</span><button type="button" class="st-tg ads-tg" id="ftads" role="switch" aria-checked="true" aria-label="Toggle advertisements"><i></i></button></label></div></footer>
 <div id="toast" role="status"></div>
 
@@ -373,11 +383,12 @@ const GN={28:'Action',12:'Adventure',16:'Animation',35:'Comedy',80:'Crime',99:'D
 const PROV=[[8,'Netflix'],[9,'Amazon Prime Video'],[337,'Disney Plus'],[350,'Apple TV+'],[15,'Hulu'],[1899,'HBO Max'],[531,'Paramount Plus'],[386,'Peacock Premium'],[283,'Crunchyroll'],[43,'Starz'],[526,'AMC+'],[34,'MGM Plus'],[520,'Discovery+'],[99,'Shudder'],[151,'BritBox'],[258,'Criterion Channel']];
 function rowSec(title){const d=document.createElement('section');d.className='r';d.innerHTML=`<h2>${esc(title)} <span>›</span></h2><div class="rw"><div class="row">${skel(8)}</div><button class="nx l" aria-label="Left">‹</button><button class="nx r2" aria-label="Right">›</button></div>`;return d}
 function fill(s,title,path,o,kf,top){api(path,o).then(d=>{const L=top?d.results.slice(0,10):d.results;s.querySelector('.row').innerHTML=L.map((m,i)=>top?`<div class="t10"><span>${i+1}</span>${card(m,kf(m))}</div>`:card(m,kf(m))).join('')}).catch(()=>s.innerHTML=`<h2>${esc(title)}</h2><small>Couldn't load this row.</small>`)}
+const SOCI='<a href="https://t.me/joyflixx" target="_blank" rel="noopener noreferrer" aria-label="Telegram" title="Telegram"><svg viewBox="0 0 24 24" fill="#26a5e4"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></a><a href="https://discord.gg/H7XFckb3P" target="_blank" rel="noopener noreferrer" aria-label="Discord" title="Discord"><svg viewBox="0 0 24 24" fill="#7983f5"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg></a>';
 async function feed(kind){
   A.innerHTML='<div class="sk" style="height:80vh"></div>';const rows=FEEDS[kind];let h;
   try{h=(await api(rows[0][1],rows[0][2])).results.filter(x=>x.backdrop_path).slice(0,7)}catch(e){return err(e)}
   const kf=m=>kind=='home'?kindOf(m):kind;let i=0;const hero=document.createElement('div');hero.className='hero';
-  const paint=()=>{const m=h[i],k=kf(m),it=item(m,k);amb(m.backdrop_path);hero.innerHTML=h.map((x,n)=>`<img class="bg ${n==i?'on':''}" src="${HIMG(x)}" alt="">`).join('')+`<div class="hc"><h1>${esc(it.t)}</h1><div class="mc"><span>★ ${it.r?.toFixed(1)}</span><span>📅 ${it.y}</span><span>${GN[m.genre_ids?.[0]]||'Popular'}</span><span>${k=='movie'?'Movie':k=='tv'?'Show':'Anime'}</span></div><p style="display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden">${esc(it.ov)}</p><div class="bs"><a class="btn p" href="${wurl(k,it.id)}">▶ Play</a><div class="duo"><button class="ic" title="Watchlist" data-wl="${k}:${it.id}">${inWL(k,it.id)?'✓':'+'}</button><a class="ic" title="More info" href="${dpath(k,it.id,it.t)}">ⓘ</a></div></div></div><div class="dots"><button class="hn" data-hd="-1" aria-label="Previous">‹</button>${h.map((_,n)=>`<i class="${n==i?'on':''}" data-d="${n}"></i>`).join('')}<button class="hn" data-hd="1" aria-label="Next">›</button></div>`};
+  const paint=()=>{const m=h[i],k=kf(m),it=item(m,k);amb(m.backdrop_path);hero.innerHTML=h.map((x,n)=>`<img class="bg ${n==i?'on':''}" src="${HIMG(x)}" alt="">`).join('')+`<div class="hc"><h1>${esc(it.t)}</h1><div class="mc"><span>★ ${it.r?.toFixed(1)}</span><span>📅 ${it.y}</span><span>${GN[m.genre_ids?.[0]]||'Popular'}</span><span>${k=='movie'?'Movie':k=='tv'?'Show':'Anime'}</span></div><p style="display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden">${esc(it.ov)}</p><div class="bs"><a class="btn p" href="${wurl(k,it.id)}">▶ Play</a><div class="duo"><button class="ic" title="Watchlist" data-wl="${k}:${it.id}">${inWL(k,it.id)?'✓':'+'}</button><a class="ic" title="More info" href="${dpath(k,it.id,it.t)}">ⓘ</a></div></div></div><div class="dots"><button class="hn" data-hd="-1" aria-label="Previous">‹</button>${h.map((_,n)=>`<i class="${n==i?'on':''}" data-d="${n}"></i>`).join('')}<button class="hn" data-hd="1" aria-label="Next">›</button></div><div class="hsoc">${SOCI}</div>`};
   const go=n=>{i=(n+h.length)%h.length;paint();clearInterval(timer);timer=setInterval(()=>go(i+1),8000)};
   paint();hero.onclick=e=>{const b=e.target.closest('[data-hd]');if(b)return go(i+ +b.dataset.hd);const d=e.target.dataset.d;if(d!=null)go(+d)};clearInterval(timer);timer=setInterval(()=>go(i+1),8000);
   A.innerHTML='';A.append(hero);
@@ -466,10 +477,10 @@ async function watch(k,id,s,e){
   if(!ls.get('cino:hist_pause',false)){const pg=ls.get('cino:prog',[]).filter(x=>x.key!=k+id);pg.unshift({key:k+id,k,id,s:+s||1,e:+e||1,u:'',t:it.t,p:it.p,l:k=='movie'?'Movie':`S${s} · E${e}`});ls.set('cino:prog',pg.slice(0,20))}
   const noPlayer=k==='anime'?'AniList par is anime ka matching ID nahi mila. Title ka English/Japanese naam verify karein.':'Is title ke liye player source load nahi ho saka.';
   const SVI='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7 6.5h.01M7 17.5h.01"/></svg>';
-  A.innerHTML=`<main class="wm"><a class="wb" href="${dpath(k,id,it.t)}">← Back to details</a><h1 class="wt">${esc(it.t)}</h1><div class="pl">${src?`<iframe id="pf" src="${esc(src)}" allowfullscreen referrerpolicy="origin" title="Player"></iframe>`:'<div style="padding:24px"><h3>Player unavailable</h3><p style="color:#fff9;max-width:420px;margin:6px auto 0">'+esc(noPlayer)+'</p></div>'}</div>
-  ${srcs.length?`<div class="sv"><button class="svb" id="svb" aria-label="Servers" aria-expanded="false" title="Select server">${SVI}<span>Servers</span><svg class="cv" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="svl" id="svl" hidden>${srcs.map((server,n)=>`<button class="${n==cur?'on':''}" data-s="${n}">${server.name}</button>`).join('')}</div><p class="svhint">Having issues? <strong>Switch server</strong> — your pick becomes your default</p></div>`:''}
-  ${k!='movie'?`<div style="margin:12px 0;display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button class="btn" id="pv">‹ Previous</button><button class="btn" id="nx">Next ›</button><span style="color:#fff9">Season ${s}, episode ${e}</span></div>`:''}
-  ${k!='movie'?'<div id="ep" style="margin-top:28px" data-w="1"></div>':''}</main>`;
+  const joined=ls.get('cino:joined',false);
+  A.innerHTML=`<main class="wm wpf"><div class="wpf-bar"><a class="wpf-back" href="${dpath(k,id,it.t)}" aria-label="Back" title="Back">←</a><span class="wpf-title">${esc(it.t)}</span>${k!='movie'?`<div class="wpf-ep"><button class="wpf-nb" id="pv" aria-label="Previous episode">‹</button><button class="wpf-eb" id="eb" aria-expanded="false">${k=='tv'?`S${s} · `:''}E${e} ▾</button><button class="wpf-nb" id="nx" aria-label="Next episode">›</button></div>`:''}${srcs.length?`<div class="sv wpf-sv"><button class="svb" id="svb" aria-label="Servers" aria-expanded="false" title="Select server">${SVI}<span>Servers</span><svg class="cv" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="svl" id="svl" hidden>${srcs.map((server,n)=>`<button class="${n==cur?'on':''}" data-s="${n}">${server.name}</button>`).join('')}</div></div>`:''}</div><div class="pl">${src?`<iframe id="pf" ${joined?`src="${esc(src)}"`:''} allow="autoplay; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="origin" title="Player"></iframe>`:'<div style="padding:24px"><h3>Player unavailable</h3><p style="color:#fff9;max-width:420px;margin:6px auto 0">'+esc(noPlayer)+'</p></div>'}</div>${k!='movie'?'<div class="wpf-eps" id="epw" hidden><div id="ep" data-w="1"></div></div>':''}${joined?'':`<div class="jp-back" id="jp" role="dialog" aria-modal="true" aria-label="Join our Telegram Channel"><div class="jp-card"><div class="jp-ico"><svg viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></div><h2>Join our Telegram Channel</h2><p>Join our Telegram channel for latest updates and mirror links — never lose access.</p><div class="jp-btns"><a id="jpj" href="https://t.me/joyflixx" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>Join</a><button id="jpd" type="button">Already Joined</button></div></div></div>`}</main>`;
+  if(!joined){const done=()=>{ls.set('cino:joined',true);const j=$('#jp');if(j)j.remove();const f=$('#pf');if(f&&!f.getAttribute('src'))f.src=src};$('#jpj').addEventListener('click',()=>setTimeout(done,250));$('#jpd').onclick=done}
+  const eb=$('#eb');if(eb)eb.onclick=()=>{const w=$('#epw');w.hidden=!w.hidden;eb.setAttribute('aria-expanded',String(!w.hidden))};
   if(srcs.length){const l=$('#svl');const sb=$('#svb');sb.onclick=()=>{l.hidden=!l.hidden;sb.setAttribute('aria-expanded',String(!l.hidden))};l.onclick=ev=>{const b=ev.target.closest('[data-s]');if(!b)return;const n=+b.dataset.s;ls.set('cino:srv_name',srcs[n].name);const f=$('#pf');if(f)f.src=srcs[n].url;else location.reload();l.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x==b));l.hidden=true;sb.setAttribute('aria-expanded','false')}}
   if(k!='movie'){const eps=await episodes($('#ep'),k,id,d,+s,+e,n=>wurl(k,id,n.s,n.e,it.t));const i=eps.findIndex(x=>x.episode_number==e);
     $('#pv').disabled=i<1;$('#nx').disabled=i<0||i>=eps.length-1;$('#pv').onclick=()=>nav(wurl(k,id,s,eps[i-1].episode_number,it.t));$('#nx').onclick=()=>nav(wurl(k,id,s,eps[i+1].episode_number,it.t))}
@@ -482,7 +493,6 @@ async function search(q,f='all'){
   const draw=c=>{const l=r.filter(x=>c=='all'||kindOf(x)==c);$('#rs').innerHTML=l.map(x=>card(x,kindOf(x))).join('')||'<p style="color:#fff9">No results. Try another spelling or category.</p>'};draw(f);
   $('#fl').onclick=e=>{const c=e.target.dataset.f;if(!c)return;f=c;document.querySelectorAll('#fl .chip').forEach(b=>b.classList.toggle('on',b.dataset.f==c));draw(c)}
 }
-function menu(){$('#pop').innerHTML=`<div style="font-size:19px;font-weight:600;padding:4px 10px 10px;border-bottom:1px solid #fff2">${esc(S.name||'Guest')}</div><div style="padding:6px 0;border-bottom:1px solid #fff2"><a href="${R('/watchlist')}" class="mi">My List</a><a href="${R('/favorites')}" class="mi">Favorites</a><a href="${R('/settings')}" class="mi">Settings</a></div><div class="two"><a href="https://discord.gg/H7XFckb3P" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="#5865F2"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg> Discord</a><a href="https://t.me/joyflixx" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="#29A9EA"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg> Telegram</a></div>`}
 function favPage(){const l=ls.get('cino:fv',[]);A.innerHTML=`<main><h2>Favorites</h2>${l.length?'':'<p style="color:#fff9">Abhi koi favorite nahi. Kisi title ke page par ♡ Favorite dabayein.</p>'}<div class="grid">${l.map(i=>{ITEMS[i.k+i.id]=i;return `<div class="card"><a href="${dpath(i.k,i.id,i.t)}"><img src="${IMG(i.p)}"></a><button class="chip" style="margin-top:4px" data-fv="${i.k}:${i.id}">Remove</button></div>`}).join('')}</div></main>`}
 document.addEventListener('click',e=>{const f=e.target.closest('[data-fv]');if(!f)return;e.preventDefault();const[k,id]=f.dataset.fv.split(':'),l=ls.get('cino:fv',[]),i=l.findIndex(x=>x.k==k&&x.id==id);if(i>=0)l.splice(i,1);else if(ITEMS[k+id])l.unshift(ITEMS[k+id]);ls.set('cino:fv',l);f.textContent=i>=0?'♡ Favorite':'♥ Favorited';if(curPath()=='/favorites')favPage()});
 function wlPage(){const l=WL();A.innerHTML=`<main><h2>Watchlist</h2>${l.length?'':'<p style="color:#fff9">Nothing saved yet. Poster par “+ List” dabayein.</p>'}<div class="grid">${l.map(i=>{ITEMS[i.k+i.id]=i;return `<div class="card"><a href="${dpath(i.k,i.id,i.t)}"><img src="${IMG(i.p)}"></a><div class="t">${esc(i.t)}</div><button class="chip" style="margin-top:4px" data-wl="${i.k}:${i.id}">Remove</button></div>`}).join('')}</div></main>`}
@@ -493,40 +503,6 @@ function srvOrder(){const all=SRV_ALL(),o=ls.get('cino:srv_order',[]);const sv=A
 function srvDefault(){const n=ls.get('cino:srv_name','Cinezo');return SRV_ALL().includes(n)?n:'Cinezo'}
 const REGIONS={US:'United States',GB:'United Kingdom',CA:'Canada',AU:'Australia',IN:'India',PK:'Pakistan',AE:'United Arab Emirates',SA:'Saudi Arabia',DE:'Germany',FR:'France',ES:'Spain',IT:'Italy',BR:'Brazil',MX:'Mexico',JP:'Japan',KR:'South Korea',TR:'Türkiye'};
 let tt;function toast(m){const t=$('#toast');if(!t)return;t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2200)}
-function settingsPage(){
-  const save=(k,v)=>{S[k]=v;ls.set('cino:s',S);apply()};
-  const ico=p=>`<span class="st-ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${p}</svg></span>`;
-  const tgl=(id,on,label)=>`<button type="button" id="${id}" class="st-tg ${on?'on':''}" role="switch" aria-checked="${on}" aria-label="${label}"><i></i></button>`;
-  const up='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>',dn='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>';
-  let confirmK=null;
-  const draw=()=>{
-    const order=srvOrder(),def=srvDefault(),wl=WL().length,fv=ls.get('cino:fv',[]).length,hc=ls.get('cino:prog',[]).length,paused=ls.get('cino:hist_pause',false),adsOnNow=ADS_ON();
-    A.innerHTML=`<main class="st-page"><h1 class="page-title">Settings</h1>
-<section class="st-card"><div class="st-head">${ico('<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>')}<div><h2>Profile</h2><p>Your name and streaming region.</p></div></div>
-<label class="st-field">Display name<input id="stn" value="${esc(S.name||'')}" maxlength="24" placeholder="Guest"></label>
-<label class="st-field">Streaming region<select id="str">${Object.entries(REGIONS).map(([c,n])=>`<option value="${c}" ${c==S.region?'selected':''}>${n}</option>`).join('')}</select><small>Controls which services appear under “Browse by Provider”.</small></label>
-<div class="st-row st-split"><button class="st-btn" id="cwl" ${wl?'':'disabled'}>${confirmK=='wl'?'Click again to confirm':`Clear My List (${wl})`}</button><button class="st-btn" id="cfv" ${fv?'':'disabled'}>${confirmK=='fv'?'Click again to confirm':`Clear Favorites (${fv})`}</button></div></section>
-<section class="st-card"><div class="st-head">${ico('<rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7 6.5h.01M7 17.5h.01"/>')}<div><h2>Servers</h2><p>Tap a server to make it your default. Arrows change the order in the player.</p></div></div>
-<div class="st-srv">${order.map((n,i)=>`<div class="st-srv-i ${n==def?'on':''}" role="button" tabindex="0" data-pick="${esc(n)}"><span class="st-n">${i+1}</span><span class="st-nm">${esc(n)}</span>${n==def?'<em>Default</em>':''}<button type="button" data-mv="${i}:-1" aria-label="Move ${esc(n)} up" ${i==0?'disabled':''}>${up}</button><button type="button" data-mv="${i}:1" aria-label="Move ${esc(n)} down" ${i==order.length-1?'disabled':''}>${dn}</button></div>`).join('')}</div></section>
-<section class="st-card"><div class="st-head">${ico('<path d="M3 11v2a1 1 0 001 1h2l5 4V6L6 10H4a1 1 0 00-1 1z"/><path d="M15.5 8.5a5 5 0 010 7M18 6a8.5 8.5 0 010 12"/>')}<div><h2>Advertisements</h2><p>Manage how advertisements are displayed on the site.</p></div></div>
-<div class="st-row"><div><b>Enable Advertisements</b><p>Ads help us keep CinoTV free for everyone. Consider keeping them enabled to support the site.</p></div><button type="button" id="sta" class="st-tg ads-tg ${adsOnNow?'on':''}" role="switch" aria-checked="${adsOnNow}" aria-label="Enable advertisements"><i></i></button></div></section>
-<section class="st-card"><div class="st-head">${ico('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>')}<div><h2>Watch History</h2><p>What you watched, kept in this browser for Continue Watching.</p></div></div>
-<div class="st-row"><div><b>Pause Watch History</b><p>Stop recording what you watch.</p></div>${tgl('stp',paused,'Pause watch history')}</div>
-<div class="st-row st-top"><div><b>Clear History</b><p>${hc} title${hc==1?'':'s'} in Continue Watching.</p></div><button class="st-btn" id="chs" ${hc?'':'disabled'}>Clear</button></div></section></main>`;
-    const $$=id=>document.getElementById(id);
-    $$('stn').oninput=e=>save('name',e.target.value.trim());
-    $$('str').onchange=e=>{save('region',e.target.value);toast('Region set to '+REGIONS[e.target.value])};
-    $$('sta').onclick=()=>setAds(!ADS_ON());
-    $$('stp').onclick=()=>{ls.set('cino:hist_pause',!paused);draw()};
-    $$('chs').onclick=()=>{ls.set('cino:prog',[]);toast('Watch history cleared');draw()};
-    const wipe=(k,fn,label)=>{if(confirmK!=k){confirmK=k;draw();return}fn();confirmK=null;toast(label+' cleared');draw()};
-    $$('cwl').onclick=()=>wipe('wl',()=>ls.set('cino:wl',[]),'My List');
-    $$('cfv').onclick=()=>wipe('fv',()=>ls.set('cino:fv',[]),'Favorites');
-    document.querySelectorAll('[data-pick]').forEach(el=>{const pick=()=>{ls.set('cino:srv_name',el.dataset.pick);toast(el.dataset.pick+' is now your default server');draw()};el.onclick=pick;el.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();pick()}}});
-    document.querySelectorAll('[data-mv]').forEach(b=>b.onclick=e=>{e.stopPropagation();const[i,d]=b.dataset.mv.split(':').map(Number),j=i+d,o=srvOrder();if(j<0||j>=o.length)return;[o[i],o[j]]=[o[j],o[i]];ls.set('cino:srv_order',o);draw()});
-  };
-  draw();
-}
 async function route(){
   clearInterval(timer);if(window.mActive)mActive();document.body.style.removeProperty('--amb');const h=curPath(),p=h.split('/').filter(Boolean);window.scrollTo(0,0);
   document.querySelectorAll('.links a').forEach(a=>a.classList.toggle('on',a.dataset.n==(h=='/'?'/home':h)));$('#qx').hidden=!$('#q').value;
@@ -535,17 +511,17 @@ async function route(){
   if(!a||a=='home')return feed('home');if(a=='movies')return feed('movie');if(a=='provider')return providerPage(b,c);if(a=='tv'&&!b)return feed('tv');if(a=='anime'&&!b)return feed('anime');
   if(['movie','tv','anime'].includes(a))return details(a,idOf(b));
   if(a=='watch')return watch(b,idOf(c),b=='tv'?num(d):1,b=='tv'?num(p[4]):b=='anime'?num(d):1);
-  if(a=='search')return search(b||'');if(a=='watchlist')return wlPage();if(a=='favorites')return favPage();if(a=='settings')return settingsPage();if(a=='legal')return legal(b);feed('home')
+  if(a=='search')return search(b||'');if(a=='watchlist')return wlPage();if(a=='favorites')return favPage();if(a=='legal')return legal(b);feed('home')
 }
 const k2=(k,s)=>k=='tv'?s:1,k3=(k,_,p)=>k=='tv'?p[4]:k=='anime'?p[3]:1;
 addEventListener('hashchange',route);
 document.addEventListener('click',e=>{const w=e.target.closest('[data-wl]');if(w){e.preventDefault();const[k,id]=w.dataset.wl.split(':');togWL(k,id);const on=inWL(k,id);document.querySelectorAll(`[data-wl="${k}:${id}"]`).forEach(b=>b.textContent=b.classList.contains('badge')?(on?'✓ Saved':'+ List'):b.classList.contains('ic')?(on?'✓':'+'):b.classList.contains('al')?(on?'✓ In My List':'+ Add to My List'):b.textContent=='Remove'?'Remove':(on?'✓ In watchlist':'+ Watchlist'));if(curPath()=='/watchlist')wlPage()}
-  {const pa=e.composedPath();if(!pa.includes($('#pop'))&&!pa.includes($('#sb')))$('#pop').hidden=true;if(e.target.closest('a.mi:not(#stg)'))$('#pop').hidden=true}});
+});
 let qt;$('#q').oninput=e=>{clearTimeout(qt);$('#qx').hidden=!e.target.value;qt=setTimeout(()=>{if(e.target.value.trim())nav(R('/search/'+encodeURIComponent(e.target.value.trim())))},350)};
 $('#qx').onclick=()=>{$('#q').value='';$('.sw').classList.remove('open');nav(R('/home'))};
 $('#menu').onclick=()=>document.querySelector('.links').style.cssText=document.querySelector('.links').style.display=='flex'?'':'display:flex;position:absolute;top:100%;right:0;min-width:180px;background:#14100df2;padding:10px;border-radius:16px;flex-direction:column';
 function apply(){document.body.classList.toggle('black',S.theme=='black');document.body.classList.toggle('noanim',!S.anim)}
-$('#sb').onclick=()=>{const p=$('#pop');if(p.hidden)menu();p.hidden=!p.hidden};$('#sg').onclick=()=>{const w=$('.sw');w.classList.toggle('open');if(w.classList.contains('open'))$('#q').focus()};
+$('#sg').onclick=()=>{const w=$('.sw');w.classList.toggle('open');if(w.classList.contains('open'))$('#q').focus()};
 $('#up').onclick=()=>scrollTo({top:0,behavior:'smooth'});addEventListener('scroll',()=>$('#up').style.display=scrollY>400?'block':'none');
 document.addEventListener('click',e=>{const n=e.target.closest('.nx');if(n){const r=n.parentElement.querySelector('.row');r.scrollBy({left:(n.classList.contains('l')?-1:1)*r.clientWidth*.8,behavior:'smooth'})}});
 const upd=w=>{const r=w.querySelector('.row');w.dataset.s=r.scrollWidth<=r.clientWidth+8?'all':r.scrollLeft<8?'start':r.scrollLeft+r.clientWidth>=r.scrollWidth-8?'end':'mid'};
@@ -567,7 +543,7 @@ route();
 addEventListener('scroll',()=>{if(!mq.matches){B.classList.remove('ui-hide');return}
  const y=scrollY,d=y-ly;if(y<=30){B.classList.remove('ui-hide');ly=y;return}
  if(Math.abs(d)<6)return;ly=y;
- if(d>0){if(!document.querySelector('.sw.open')&&$('#pop').hidden)B.classList.add('ui-hide')}
+ if(d>0){}
  else B.classList.remove('ui-hide')},{passive:true});
 const sync=()=>B.classList.toggle('sq',!!document.querySelector('.sw.open'));
 $('#sg').addEventListener('click',()=>setTimeout(sync));$('#qx').addEventListener('click',()=>setTimeout(sync));
@@ -578,24 +554,18 @@ $('#q').addEventListener('blur',()=>setTimeout(()=>{if(!$('#q').value.trim()){$(
 <script>
 /* ===== Mobile app UI logic ===== */
 (function(){
-var bar=document.querySelector('.m-bar'),bg=document.getElementById('mbg'),sq=document.getElementById('msq'),mq=document.getElementById('mq'),cur=null;
-function openSheet(n){cur=n;if(n=='space')document.getElementById('mname').textContent=(S&&S.name)||'Guest';['browse','space'].forEach(function(x){document.getElementById('msh-'+x).classList.toggle('open',x==n)});bg.classList.toggle('open',!!n);upd()}
-function closeAll(){openSheet(null)}
-function openSearch(){closeAll();sq.classList.add('open');mq.focus();upd()}
-function closeSearch(){sq.classList.remove('open');mq.blur();upd()}
+var bar=document.querySelector('.m-bar'),sq=document.getElementById('msq'),mq=document.getElementById('mq');
+function openSearch(){sq.classList.add('open');mq.focus()}
+function closeSearch(){sq.classList.remove('open');mq.blur()}
 window.mActive=upd;
 function upd(){var h=curPath(),m='';
- if(cur)m=cur;else if(sq.classList.contains('open')||h.indexOf('/search')==0)m='search';
- else if(h=='/'||h=='/home')m='home';
- else if(/^\/(movies|tv|anime)/.test(h))m='browse';
- else if(/^\/(watchlist|favorites|settings)/.test(h))m='space';
+ if(h=='/'||h=='/home')m='home';
+ else if(/^\/movies/.test(h))m='movies';
+ else if(/^\/tv/.test(h))m='tv';
+ else if(/^\/anime/.test(h))m='anime';
  bar.querySelectorAll('.m-tab').forEach(function(t){t.classList.toggle('on',t.dataset.m==m)})}
-bar.addEventListener('click',function(e){var t=e.target.closest('.m-tab');if(!t)return;var k=t.dataset.m;
- if(k=='home'){closeAll();closeSearch();return}
- if(k=='search'){sq.classList.contains('open')?closeSearch():openSearch();return}
- closeSearch();openSheet(cur==k?null:k)});
-bg.onclick=closeAll;
-document.querySelectorAll('.m-sheet').forEach(function(sh){sh.addEventListener('click',function(e){if(e.target.closest('[data-close]')||e.target.closest('a[href]'))closeAll()})});
+document.getElementById('mts').onclick=function(){sq.classList.contains('open')?closeSearch():openSearch()};
+bar.addEventListener('click',closeSearch);
 document.getElementById('mads').onclick=function(){setAds(!ADS_ON())};
 var qt2;mq.oninput=function(e){clearTimeout(qt2);var v=e.target.value.trim();qt2=setTimeout(function(){if(v)nav(R('/search/'+encodeURIComponent(v)))},350)};
 mq.onkeydown=function(e){if(e.key=='Enter'){var v=mq.value.trim();if(v){clearTimeout(qt2);nav(R('/search/'+encodeURIComponent(v)));mq.blur()}}};
