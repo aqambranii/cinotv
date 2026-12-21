@@ -3,7 +3,7 @@
 <head>
   <script>
 /* ADS ON/OFF: ad script sirf tab load hota hai jab ads enabled hon (default ON). localStorage key: cino:ads */
-(function(){var on=true;try{on=JSON.parse(localStorage.getItem('cino:ads'))!==false}catch(e){}
+(function(){var on=true;try{if(sessionStorage.getItem('cino:adsoff')){sessionStorage.removeItem('cino:adsoff');on=false;localStorage.setItem('cino:ads','false')}else localStorage.removeItem('cino:ads')}catch(e){}
 window.CINO_ADS=on;
 if(on){var s=document.createElement('script');s.async=true;s.setAttribute('data-cfasync','false');s.src='//mp.hastilezeros.com/r0Q3CZqZ66ZdPjNw/nlXQL';document.head.appendChild(s)}})();
 </script>
@@ -365,7 +365,7 @@ function togWL(k,id){const l=WL(),i=l.findIndex(x=>x.k==k&&x.id==id);if(i>=0)l.s
 const item=(m,k)=>{const it={k,id:m.id,t:m.title||m.name,p:m.poster_path,y:(m.release_date||m.first_air_date||'').slice(0,4),r:m.vote_average,ov:m.overview,b:m.backdrop_path};ITEMS[k+m.id]=it;return it};
 const ADS_ON=()=>ls.get('cino:ads',true)!==false;
 function syncAds(){document.querySelectorAll('.ads-tg').forEach(b=>{b.classList.toggle('on',ADS_ON());b.setAttribute('aria-checked',String(ADS_ON()))})}
-function setAds(v){ls.set('cino:ads',v);syncAds();toast(v?'Ads enabled':'Ads disabled');setTimeout(()=>location.reload(),700)}
+function setAds(v){ls.set('cino:ads',v);try{v?sessionStorage.removeItem('cino:adsoff'):sessionStorage.setItem('cino:adsoff','1')}catch(e){}syncAds();toast(v?'Ads enabled':'Ads disabled');setTimeout(()=>location.reload(),700)}
 document.addEventListener('click',e=>{if(e.target.closest('#ftads')){e.preventDefault();setAds(!ADS_ON())}});
 const cwUrl=p=>{let k=p.k,id=p.id,s=p.s,e=p.e;if(!k||!id){const m=String(p.key||'').match(/^(movie|tv|anime)(\d+)$/);if(!m)return R('/home');k=m[1];id=m[2];const x=String(p.l||'').match(/S(\d+)\D+E(\d+)/);if(x){s=+x[1];e=+x[2]}}return wurl(k,id,s||1,e||1,p.t)};
 const MODE=/^https?:$/.test(location.protocol)?'path':'hash';
