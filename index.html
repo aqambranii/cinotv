@@ -281,6 +281,10 @@ body.w{overflow:hidden}body.w footer,body.w #up{display:none!important}
 .jp-btns a{background:#1ba0e2}.jp-btns a svg{width:16px;height:16px;fill:#fff}.jp-btns button{background:#3a3a3d}
 .jp-btns a:hover{filter:brightness(1.1)}.jp-btns button:hover{background:#4a4a4e}
 </style>
+<style>
+@media(min-width:701px){.hsoc{bottom:154px}}
+@media(max-width:700px){button.m-tab{background:0;font-family:inherit;cursor:pointer}}
+</style>
 </head>
 
 <body>
@@ -293,14 +297,14 @@ body.w{overflow:hidden}body.w footer,body.w #up{display:none!important}
 <button id="up" aria-label="Top">↑</button>
 
 <!-- Mobile app UI -->
-<div class="m-top"><button class="mts" id="mts" aria-label="Search">⌕</button><div class="mta"><span>Ads</span><button type="button" id="mads" class="st-tg ads-tg" role="switch" aria-checked="true" aria-label="Toggle ads"><i></i></button></div></div>
 <div class="m-sq" id="msq"><input id="mq" placeholder="Search movies, shows, anime" enterkeyhint="search"><button id="mqx" aria-label="Close search">✕</button></div>
-<nav class="m-bar" aria-label="Mobile">
+<div class="m-bar" role="navigation" aria-label="Mobile">
 <a class="m-tab" data-m="home" href="/home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>Home</a>
 <a class="m-tab" data-m="movies" href="/movies"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.5 12h-11z"/><path d="M8 8l1-4h6l1 4"/><path d="M10 12v5M14 12v5"/></svg>Movies</a>
 <a class="m-tab" data-m="tv" href="/tv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="3"/><path d="M8 3l4 4 4-4"/></svg>TV</a>
 <a class="m-tab" data-m="anime" href="/anime"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>Anime</a>
-</nav>
+<button type="button" class="m-tab" id="mts" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Search</button>
+</div>
 
 <!-- App container (JS renders pages here) -->
 <div id="app"></div>
@@ -565,8 +569,8 @@ function upd(){var h=curPath(),m='';
  else if(/^\/anime/.test(h))m='anime';
  bar.querySelectorAll('.m-tab').forEach(function(t){t.classList.toggle('on',t.dataset.m==m)})}
 document.getElementById('mts').onclick=function(){sq.classList.contains('open')?closeSearch():openSearch()};
-bar.addEventListener('click',closeSearch);
-document.getElementById('mads').onclick=function(){setAds(!ADS_ON())};
+bar.addEventListener('click',function(e){if(!e.target.closest('#mts'))closeSearch()});
+
 var qt2;mq.oninput=function(e){clearTimeout(qt2);var v=e.target.value.trim();qt2=setTimeout(function(){if(v)nav(R('/search/'+encodeURIComponent(v)))},350)};
 mq.onkeydown=function(e){if(e.key=='Enter'){var v=mq.value.trim();if(v){clearTimeout(qt2);nav(R('/search/'+encodeURIComponent(v)));mq.blur()}}};
 document.getElementById('mqx').onclick=closeSearch;
