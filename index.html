@@ -367,8 +367,14 @@ const CFG={
 const $=s=>document.querySelector(s),A=$('#app'),ls={get:(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
 let S={theme:'navy',lang:'en-US',anim:true,name:'',region:'US',...ls.get('cino:s',{})},timer,ITEMS={};
 let srvPick='PVR Play';
-const IMG=(p,s='w500')=>p?`https://image.tmdb.org/t/p/${s}${p}`:"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 450'%3E%3Crect width='300' height='450' fill='%2310121d'/%3E%3C/svg%3E";
-const cache=new Map();async function api(p,o={}){if(!CFG.TMDB_KEY)throw Error('nokey');const u=`https://api.themoviedb.org/3${p}?`+new URLSearchParams({api_key:CFG.TMDB_KEY,language:S.lang,...o});if(cache.has(u))return cache.get(u);const r=await fetch(u);if(!r.ok)throw Error(r.status);const j=await r.json();cache.set(u,j);return j}
+/* ISP block fix: direct TMDB fail ho to apne domain (Vercel proxy) se load karo */
+let PX=false;
+const IMG_DIRECT='https://image.tmdb.org/t/p/',IMG_PROXY='/tmdb-img/';
+document.addEventListener('error',e=>{const t=e.target;if(t&&t.tagName=='IMG'){const u=t.getAttribute('src')||'';if(u.startsWith(IMG_DIRECT))t.src=u.replace(IMG_DIRECT,IMG_PROXY)}},true);
+async function tmdbFetch(u){if(!PX){const c=new AbortController(),t=setTimeout(()=>c.abort(),6000);try{const r=await fetch(u,{signal:c.signal});return{r,j:r.ok?await r.json():null}}catch(e){}finally{clearTimeout(t)}}
+  const r=await fetch(u.replace('https://api.themoviedb.org/3','/tmdb-api'));const j=r.ok?await r.json():null;if(r.ok)PX=true;return{r,j}}
+const IMG=(p,s='w500')=>p?`${PX?IMG_PROXY:IMG_DIRECT}${s}${p}`:"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 450'%3E%3Crect width='300' height='450' fill='%2310121d'/%3E%3C/svg%3E";
+const cache=new Map();async function api(p,o={}){if(!CFG.TMDB_KEY)throw Error('nokey');const u=`https://api.themoviedb.org/3${p}?`+new URLSearchParams({api_key:CFG.TMDB_KEY,language:S.lang,...o});if(cache.has(u))return cache.get(u);const{r,j}=await tmdbFetch(u);if(!r.ok)throw Error(r.status);cache.set(u,j);return j}
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const WL=()=>ls.get('cino:wl',[]),inWL=(k,id)=>WL().some(i=>i.k==k&&i.id==id),inFV=(k,id)=>ls.get('cino:fv',[]).some(i=>i.k==k&&i.id==id);
 function togWL(k,id){const l=WL(),i=l.findIndex(x=>x.k==k&&x.id==id);if(i>=0)l.splice(i,1);else{const m=ITEMS[k+id];if(m)l.unshift(m)}ls.set('cino:wl',l)}
